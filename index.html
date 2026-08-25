@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Typing Speed Tester</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+            background: #f4f6fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            color: #222;
+        }
+
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+        }
+
+
+        /* HEADER */
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+
+        .header h1 {
+            color: #4f46e5;
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+
+        .header p {
+            color: #666;
+        }
+
+
+        /* MAIN CARD */
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+
+        /* SETTINGS */
+
+        .settings {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+
+        .setting-box {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+
+        .setting-box h3 {
+            margin-bottom: 15px;
+        }
+
+
+        .options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+
+        .option {
+            padding: 10px 16px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+
+        .option:hover {
+            border-color: #4f46e5;
+        }
+
+
+        .option.active {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+
+
+        .easy.active {
+            background: #16a34a;
+            border-color: #16a34a;
+        }
+
+
+        .medium.active {
+            background: #f59e0b;
+            border-color: #f59e0b;
+        }
+
+
+        .hard.active {
+            background: #dc2626;
+            border-color: #dc2626;
+        }
+
+
+        .custom-time {
+            display: none;
+            margin-top: 12px;
+        }
+
+
+        .custom-time input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+
+        .stat {
+            background: #f8f9ff;
+            padding: 17px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+
+        .stat h2 {
+            color: #4f46e5;
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+
+        .stat p {
+            color: #777;
+            font-size: 13px;
+        }
+
+
+        /* TEXT */
+
+        .text-box {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-size: 19px;
+            min-height: 150px;
+        }
+
+
+        .correct {
+            color: #16a34a;
+        }
+
+
+        .wrong {
+            color: #dc2626;
+            background: #fee2e2;
+        }
+
+
+        .current {
+            border-bottom: 3px solid #4f46e5;
+        }
+
+
+        /* TEXT AREA */
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            resize: none;
+            padding: 18px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            outline: none;
+        }
+
+
+        textarea:focus {
+            border-color: #4f46e5;
+        }
+
+
+        textarea:disabled {
+            background: #f1f1f1;
+            cursor: not-allowed;
+        }
+
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+
+        button {
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+
+        .restart {
+            flex: 1;
+            background: #4f46e5;
+            color: white;
+        }
+
+
+        .restart:hover {
+            background: #3730a3;
+        }
+
+
+        .new-text {
+            flex: 1;
+            background: #e5e7eb;
+        }
+
+
+        .new-text:hover {
+            background: #d1d5db;
+        }
+
+
+        /* RESULT */
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            background: #eef2ff;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+
+        .result h2 {
+            color: #4f46e5;
+            margin-bottom: 18px;
+        }
+
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+
+        .result-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+
+        .result-item strong {
+            display: block;
+            font-size: 25px;
+            color: #4f46e5;
+            margin-bottom: 5px;
+        }
+
+
+        /* START MESSAGE */
+
+        .start-message {
+            text-align: center;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+
+            .settings {
+                grid-template-columns: 1fr;
+            }
+
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+
+            .result-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media(max-width: 500px) {
+
+            body {
+                padding: 15px;
+            }
+
+
+            .card {
+                padding: 20px;
+            }
+
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+
+            .buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>⌨️ Typing Speed Tester</h1>
+
+        <p>
+            Test your typing speed, accuracy and mistakes
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+
+        <!-- SETTINGS -->
+
+        <div class="settings">
+
+
+            <!-- DIFFICULTY -->
+
+            <div class="setting-box">
+
+                <h3>🎯 Difficulty</h3>
+
+                <div class="options">
+
+                    <button
+                        class="option easy active"
+                        onclick="selectDifficulty('easy', this)"
+                    >
+                        🟢 Easy
+                    </button>
+
+
+                    <button
+                        class="option medium"
+                        onclick="selectDifficulty('medium', this)"
+                    >
+                        🟡 Medium
+                    </button>
+
+
+                    <button
+                        class="option hard"
+                        onclick="selectDifficulty('hard', this)"
+                    >
+                        🔴 Hard
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- TIME -->
+
+            <div class="setting-box">
+
+                <h3>⏱️ Time</h3>
+
+                <div class="options">
+
+                    <button
+                        class="option time-option active"
+                        onclick="selectTime(30, this)"
+                    >
+                        30 sec
+                    </button>
+
+
+                    <button
+                        class="option time-option"
+                        onclick="selectTime(60, this)"
+                    >
+                        60 sec
+                    </button>
+
+
+                    <button
+                        class="option time-option"
+                        onclick="selectTime(120, this)"
+                    >
+                        120 sec
+                    </button>
+
+
+                    <button
+                        class="option time-option"
+                        onclick="showCustomTime(this)"
+                    >
+                        Custom
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="custom-time"
+                    id="customTimeBox"
+                >
+
+                    <input
+                        type="number"
+                        id="customTime"
+                        placeholder="Enter seconds"
+                        min="5"
+                        max="600"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+
+            <div class="stat">
+
+                <h2 id="timer">
+                    30
+                </h2>
+
+                <p>Seconds</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2 id="wpm">
+                    0
+                </h2>
+
+                <p>WPM</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2 id="accuracy">
+                    100%
+                </h2>
+
+                <p>Accuracy</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2 id="mistakes">
+                    0
+                </h2>
+
+                <p>Mistakes</p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2 id="best">
+                    0
+                </h2>
+
+                <p>Best WPM</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="start-message">
+            👇 Select difficulty & time, then start typing
+        </div>
+
+
+        <!-- TEXT TO TYPE -->
+
+        <div
+            class="text-box"
+            id="textDisplay"
+        ></div>
+
+
+        <!-- INPUT -->
+
+        <textarea
+            id="typingInput"
+            placeholder="Start typing here..."
+            autocomplete="off"
+            spellcheck="false"
+        ></textarea>
+
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+            <button
+                class="restart"
+                onclick="restartTest()"
+            >
+                🔄 Restart Test
+            </button>
+
+
+            <button
+                class="new-text"
+                onclick="newText()"
+            >
+                📝 New Text
+            </button>
+
+        </div>
+
+
+        <!-- RESULT -->
+
+        <div
+            class="result"
+            id="result"
+        >
+
+            <h2>
+                🎉 Test Completed!
+            </h2>
+
+
+            <div class="result-grid">
+
+
+                <div class="result-item">
+
+                    <strong id="finalWpm">
+                        0
+                    </strong>
+
+                    WPM
+
+                </div>
+
+
+                <div class="result-item">
+
+                    <strong id="finalAccuracy">
+                        0%
+                    </strong>
+
+                    Accuracy
+
+                </div>
+
+
+                <div class="result-item">
+
+                    <strong id="finalMistakes">
+                        0
+                    </strong>
+
+                    Mistakes
+
+                </div>
+
+
+                <div class="result-item">
+
+                    <strong id="finalDifficulty">
+                        Easy
+                    </strong>
+
+                    Difficulty
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+// ======================================
+// TEXT DATABASE
+// ======================================
+
+
+const texts = {
+
+    easy: [
+
+        "The sun is bright and the sky is blue.",
+
+        "I like to learn new things every day.",
+
+        "Practice makes us better and more confident.",
+
+        "Reading books can improve our knowledge.",
+
+        "Good habits help us build a better life.",
+
+        "Learning English can improve communication skills.",
+
+        "Small steps every day can create big results."
+
+    ],
+
+
+    medium: [
+
+        "Learning new technical skills can create better career opportunities.",
+
+        "Data analysis requires logical thinking, problem solving, and communication.",
+
+        "Practice every day and stay consistent with your learning goals.",
+
+        "Technology is changing quickly, so professionals must continue learning.",
+
+        "SQL, Python, Excel, and Power BI are useful skills for data analysts.",
+
+        "Good communication skills are important during interviews and group discussions."
+
+    ],
+
+
+    hard: [
+
+        "Successful professionals continuously improve their analytical, technical, and communication abilities.",
+
+        "Data analysts transform complex datasets into meaningful insights that support important business decisions.",
+
+        "Understanding algorithms, databases, statistics, and programming can significantly improve problem-solving abilities.",
+
+        "Consistency, discipline, curiosity, and the willingness to learn from mistakes are essential qualities for long-term career growth.",
+
+        "Modern organizations depend on accurate information, efficient processes, and analytical thinking to solve complicated business problems."
+
+    ]
+
+};
+
+
+// ======================================
+// VARIABLES
+// ======================================
+
+
+let difficulty = "easy";
+
+let selectedTime = 30;
+
+let timeLeft = 30;
+
+let currentText = "";
+
+let timerInterval = null;
+
+let testStarted = false;
+
+let totalTyped = 0;
+
+let correctCharacters = 0;
+
+let mistakes = 0;
+
+
+// ======================================
+// ELEMENTS
+// ======================================
+
+
+const textDisplay =
+    document.getElementById("textDisplay");
+
+
+const typingInput =
+    document.getElementById("typingInput");
+
+
+const timer =
+    document.getElementById("timer");
+
+
+const wpmDisplay =
+    document.getElementById("wpm");
+
+
+const accuracyDisplay =
+    document.getElementById("accuracy");
+
+
+const mistakesDisplay =
+    document.getElementById("mistakes");
+
+
+const bestDisplay =
+    document.getElementById("best");
+
+
+const result =
+    document.getElementById("result");
+
+
+const customTimeBox =
+    document.getElementById("customTimeBox");
+
+
+// ======================================
+// BEST WPM
+// ======================================
+
+
+let bestWPM =
+    Number(localStorage.getItem("typingBestWPM")) || 0;
+
+
+bestDisplay.textContent =
+    bestWPM;
+
+
+// ======================================
+// SELECT DIFFICULTY
+// ======================================
+
+
+function selectDifficulty(level, button) {
+
+    difficulty = level;
+
+
+    document
+        .querySelectorAll(".option")
+        .forEach(btn => {
+
+            if (
+                btn.classList.contains("easy") ||
+                btn.classList.contains("medium") ||
+                btn.classList.contains("hard")
+            ) {
+
+                btn.classList.remove("active");
+
+            }
+
+        });
+
+
+    button.classList.add("active");
+
+
+    newText();
+
+}
+
+
+// ======================================
+// SELECT TIME
+// ======================================
+
+
+function selectTime(seconds, button) {
+
+    selectedTime = seconds;
+
+
+    document
+        .querySelectorAll(".time-option")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+
+    customTimeBox.style.display =
+        "none";
+
+
+    restartTest();
+
+}
+
+
+// ======================================
+// CUSTOM TIME
+// ======================================
+
+
+function showCustomTime(button) {
+
+    document
+        .querySelectorAll(".time-option")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+
+    customTimeBox.style.display =
+        "block";
+
+
+    document
+        .getElementById("customTime")
+        .focus();
+
+}
+
+
+// ======================================
+// CUSTOM TIME CHANGE
+// ======================================
+
+
+document
+    .getElementById("customTime")
+    .addEventListener("input", function() {
+
+        let value =
+            Number(this.value);
+
+
+        if (value < 5) {
+            return;
+        }
+
+
+        if (value > 600) {
+
+            value = 600;
+
+            this.value = 600;
+
+        }
+
+
+        selectedTime = value;
+
+
+        restartTest();
+
+    });
+
+
+// ======================================
+// LOAD TEXT
+// ======================================
+
+
+function loadText() {
+
+    const difficultyTexts =
+        texts[difficulty];
+
+
+    const randomIndex =
+        Math.floor(
+            Math.random() *
+            difficultyTexts.length
+        );
+
+
+    currentText =
+        difficultyTexts[randomIndex];
+
+
+    textDisplay.innerHTML = "";
+
+
+    currentText
+        .split("")
+        .forEach(character => {
+
+            const span =
+                document.createElement("span");
+
+
+            span.textContent =
+                character;
+
+
+            textDisplay.appendChild(span);
+
+        });
+
+}
+
+
+// ======================================
+// START TIMER
+// ======================================
+
+
+function startTimer() {
+
+    if (testStarted) {
+        return;
+    }
+
+
+    testStarted = true;
+
+
+    timerInterval =
+        setInterval(() => {
+
+            timeLeft--;
+
+
+            timer.textContent =
+                timeLeft;
+
+
+            calculateStats();
+
+
+            if (timeLeft <= 0) {
+
+                finishTest();
+
+            }
+
+        }, 1000);
+
+}
+
+
+// ======================================
+// TYPING EVENT
+// ======================================
+
+
+typingInput.addEventListener(
+    "input",
+    function() {
+
+
+        startTimer();
+
+
+        const typedText =
+            typingInput.value;
+
+
+        const spans =
+            textDisplay.querySelectorAll("span");
+
+
+        correctCharacters = 0;
+
+        mistakes = 0;
+
+
+        spans.forEach(
+            (span, index) => {
+
+
+                const typedCharacter =
+                    typedText[index];
+
+
+                const originalCharacter =
+                    currentText[index];
+
+
+                span.classList.remove(
+                    "correct",
+                    "wrong",
+                    "current"
+                );
+
+
+                if (
+                    typedCharacter === undefined
+                ) {
+
+
+                    if (
+                        index ===
+                        typedText.length
+                    ) {
+
+                        span.classList.add(
+                            "current"
+                        );
+
+                    }
+
+
+                }
+
+
+                else if (
+                    typedCharacter ===
+                    originalCharacter
+                ) {
+
+
+                    span.classList.add(
+                        "correct"
+                    );
+
+
+                    correctCharacters++;
+
+
+                }
+
+
+                else {
+
+
+                    span.classList.add(
+                        "wrong"
+                    );
+
+
+                    mistakes++;
+
+                }
+
+            }
+        );
+
+
+        totalTyped =
+            typedText.length;
+
+
+        calculateStats();
+
+
+        // Complete paragraph
+
+        if (
+            typedText.length >=
+            currentText.length
+        ) {
+
+            finishTest();
+
+        }
+
+    }
+);
+
+
+// ======================================
+// CALCULATE STATS
+// ======================================
+
+
+function calculateStats() {
+
+
+    const elapsedTime =
+        selectedTime - timeLeft;
+
+
+    if (elapsedTime <= 0) {
+
+        wpmDisplay.textContent = 0;
+
+        return;
+
+    }
+
+
+    // Standard WPM calculation
+
+    const words =
+        correctCharacters / 5;
+
+
+    const minutes =
+        elapsedTime / 60;
+
+
+    const wpm =
+        Math.round(
+            words / minutes
+        );
+
+
+    wpmDisplay.textContent =
+        wpm;
+
+
+    // Accuracy
+
+    let accuracy = 100;
+
+
+    if (totalTyped > 0) {
+
+        accuracy =
+            Math.round(
+                (
+                    correctCharacters /
+                    totalTyped
+                ) * 100
+            );
+
+    }
+
+
+    accuracyDisplay.textContent =
+        accuracy + "%";
+
+
+    mistakesDisplay.textContent =
+        mistakes;
+
+}
+
+
+// ======================================
+// FINISH TEST
+// ======================================
+
+
+function finishTest() {
+
+
+    clearInterval(timerInterval);
+
+
+    testStarted = false;
+
+
+    typingInput.disabled = true;
+
+
+    const finalWPM =
+        Number(
+            wpmDisplay.textContent
+        );
+
+
+    const finalAccuracy =
+        accuracyDisplay.textContent;
+
+
+    document
+        .getElementById("finalWpm")
+        .textContent =
+        finalWPM;
+
+
+    document
+        .getElementById("finalAccuracy")
+        .textContent =
+        finalAccuracy;
+
+
+    document
+        .getElementById("finalMistakes")
+        .textContent =
+        mistakes;
+
+
+    document
+        .getElementById("finalDifficulty")
+        .textContent =
+        difficulty.toUpperCase();
+
+
+    result.style.display =
+        "block";
+
+
+    // Save best WPM
+
+    if (finalWPM > bestWPM) {
+
+
+        bestWPM =
+            finalWPM;
+
+
+        localStorage.setItem(
+            "typingBestWPM",
+            bestWPM
+        );
+
+
+        bestDisplay.textContent =
+            bestWPM;
+
+    }
+
+}
+
+
+// ======================================
+// RESTART TEST
+// ======================================
+
+
+function restartTest() {
+
+
+    clearInterval(timerInterval);
+
+
+    timeLeft =
+        selectedTime;
+
+
+    testStarted = false;
+
+
+    totalTyped = 0;
+
+    correctCharacters = 0;
+
+    mistakes = 0;
+
+
+    timer.textContent =
+        timeLeft;
+
+
+    wpmDisplay.textContent =
+        0;
+
+
+    accuracyDisplay.textContent =
+        "100%";
+
+
+    mistakesDisplay.textContent =
+        0;
+
+
+    typingInput.value = "";
+
+
+    typingInput.disabled =
+        false;
+
+
+    result.style.display =
+        "none";
+
+
+    loadText();
+
+
+    typingInput.focus();
+
+}
+
+
+// ======================================
+// NEW TEXT
+// ======================================
+
+
+function newText() {
+
+
+    clearInterval(timerInterval);
+
+
+    timeLeft =
+        selectedTime;
+
+
+    testStarted = false;
+
+
+    totalTyped = 0;
+
+    correctCharacters = 0;
+
+    mistakes = 0;
+
+
+    timer.textContent =
+        timeLeft;
+
+
+    wpmDisplay.textContent =
+        0;
+
+
+    accuracyDisplay.textContent =
+        "100%";
+
+
+    mistakesDisplay.textContent =
+        0;
+
+
+    typingInput.value = "";
+
+
+    typingInput.disabled =
+        false;
+
+
+    result.style.display =
+        "none";
+
+
+    loadText();
+
+
+    typingInput.focus();
+
+}
+
+
+// ======================================
+// INITIAL LOAD
+// ======================================
+
+
+loadText();
+
+</script>
+
+</body>
+
+</html>
